@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>정인기 선생님과 함께하는 재미있는 일본어</title>
-<meta name="description" content="정인기 선생님과 함께 쉽고 재미있게 배우는 일본어 홈페이지">
+<title>정인기 일본어 | 정인기 선생님과 함께하는 재미있는 일본어</title>
+<meta name="description" content="정인기 일본어 — 정인기 선생님과 함께 쉽고 재미있게 배우는 일본어 홈페이지">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff6b9d'/%3E%3Cstop offset='1' stop-color='%23ff9e6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='900' text-anchor='middle' fill='white'%3E%E3%81%82%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --pink:#ff6b9d; --pink-soft:#ffe3ee; --indigo:#2b2d5c; --indigo-2:#45489b;
@@ -23,9 +24,16 @@
 
   header{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.88);backdrop-filter:blur(12px);border-bottom:1px solid #f3e2d8}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
-  .logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.03em}
-  .logo-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--pink),#ff9e6b);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 8px 20px rgba(255,107,157,.35)}
-  .logo small{display:block;font-size:11px;color:var(--pink);letter-spacing:.18em}
+  .logo{display:flex;align-items:center;gap:13px;font-weight:900;letter-spacing:-.03em}
+  .logo-mark{position:relative;width:52px;height:52px;border-radius:17px;background:linear-gradient(135deg,var(--pink),#ff9e6b);display:grid;place-items:center;color:#fff;font-size:27px;font-weight:900;box-shadow:0 10px 24px rgba(255,107,157,.4);transform:rotate(-4deg);transition:.25s}
+  .logo:hover .logo-mark{transform:rotate(4deg) scale(1.06)}
+  .logo-mark::after{content:"🌸";position:absolute;right:-9px;top:-11px;font-size:19px;filter:drop-shadow(0 3px 5px rgba(255,107,157,.45))}
+  .logo-text{line-height:1.05}
+  .logo-name{font-size:26px;font-weight:900;letter-spacing:-.045em;color:var(--indigo);white-space:nowrap}
+  .logo-name .jp-word{background:linear-gradient(92deg,var(--pink),#ff8f5a);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+  .logo-name .jp-word::after{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:7px;background:var(--yellow);opacity:.5;border-radius:99px;z-index:-1}
+  .logo small{display:block;font-size:10.5px;font-weight:900;color:var(--pink);letter-spacing:.34em;margin-top:3px}
+  @media(max-width:480px){.logo-name{font-size:22px}.logo-mark{width:46px;height:46px;font-size:24px}}
   .menu{display:flex;gap:26px;font-weight:700;font-size:15px}
   .menu a:hover{color:var(--pink)}
   .nav-cta{background:var(--indigo);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px}
@@ -117,9 +125,12 @@
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#">
+    <a class="logo" href="#" aria-label="정인기 일본어 홈">
       <span class="logo-mark">あ</span>
-      <span><small>TANOSHII NIHONGO</small>재미있는 일본어</span>
+      <span class="logo-text">
+        <span class="logo-name">정인기 <span class="jp-word">일본어</span></span>
+        <small>たのしい 日本語</small>
+      </span>
     </a>
     <nav class="menu">
       <a href="#lessons">수업 안내</a>
