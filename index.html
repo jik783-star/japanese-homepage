@@ -94,6 +94,25 @@
   .kana-btn span{font-size:12px;opacity:.85;font-weight:700}
   .kana-note{text-align:center;margin-top:20px;color:#c9cbe8;font-size:14px}
 
+
+  /* 숫자 한자 */
+  .num-box{background:#fff;border-radius:36px;box-shadow:var(--shadow);padding:42px 34px;border:1px solid #f6e8dd}
+  .num-input-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .num-input{font-family:inherit;font-size:22px;font-weight:900;text-align:center;width:min(280px,80vw);padding:14px 18px;border-radius:999px;border:2px solid #f0e2d6;background:var(--cream);color:var(--indigo);outline:none}
+  .num-input:focus{border-color:var(--pink)}
+  .num-result{text-align:center;margin:26px 0 6px}
+  .num-kanji{font-size:clamp(38px,7vw,64px);font-weight:900;letter-spacing:.06em;color:var(--indigo);line-height:1.2;word-break:break-all}
+  .num-reading{font-size:clamp(17px,3vw,22px);font-weight:800;color:#d63d78;margin-top:6px}
+  .num-ko{color:var(--muted);font-weight:700;margin-top:2px}
+  .num-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .num-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:34px}
+  .num-btn{background:var(--pink-soft);border:1px solid #ffd0e0;border-radius:18px;padding:16px 4px 12px;cursor:pointer;font-family:inherit;transition:.15s;color:var(--indigo)}
+  .num-btn:hover{background:var(--pink);color:#fff;transform:translateY(-3px)}
+  .num-btn b{font-size:34px;display:block;line-height:1.15}
+  .num-btn .n{font-size:13px;font-weight:900;color:#d63d78}
+  .num-btn:hover .n{color:#ffe3ee}
+  .num-btn span{display:block;font-size:12px;font-weight:700;opacity:.85}
+
   .quiz{background:#fff;border-radius:36px;box-shadow:var(--shadow);padding:42px 34px;max-width:760px;margin:0 auto;border:1px solid #f6e8dd}
   .quiz-q{font-size:clamp(22px,3.4vw,30px);font-weight:900;text-align:center;letter-spacing:-.02em}
   .quiz-q .jp{color:var(--pink)}
@@ -135,6 +154,7 @@
     <nav class="menu">
       <a href="#lessons">수업 안내</a>
       <a href="#kana">히라가나</a>
+      <a href="#numbers">숫자 한자</a>
       <a href="#quiz">미니 퀴즈</a>
       <a href="#teacher">선생님 소개</a>
     </nav>
@@ -222,6 +242,34 @@
         </div>
         <div class="kana-grid" id="kanaGrid"></div>
         <p class="kana-note">あ い う え お 부터 차근차근, 하루 다섯 글자면 충분해요.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 숫자 한자 -->
+  <section id="numbers" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">NUMBERS ・ 数字</div>
+        <h2>숫자 한자 프로그램 🔢</h2>
+        <p>숫자를 입력하면 한자와 일본어 읽는 법으로 바꿔드려요. 아래 한자를 누르면 발음도 들을 수 있어요.</p>
+      </div>
+      <div class="num-box">
+        <div class="num-input-row">
+          <input class="num-input" id="numInput" type="number" min="0" max="99999999" value="12345" aria-label="숫자 입력">
+          <button class="btn btn-primary" id="numConvert" type="button">한자로 바꾸기</button>
+          <button class="btn btn-ghost" id="numRandom" type="button">🎲 랜덤 숫자</button>
+        </div>
+        <div class="num-result">
+          <div class="num-kanji" id="numKanji">一万二千三百四十五</div>
+          <div class="num-reading" id="numReading">いちまん にせん さんびゃく よんじゅう ご</div>
+          <div class="num-ko" id="numKo">12,345</div>
+        </div>
+        <div class="num-btns">
+          <button class="btn btn-primary" id="numSpeak" type="button">🔊 발음 듣기</button>
+        </div>
+        <div class="num-grid" id="numGrid"></div>
       </div>
     </div>
   </section>
@@ -341,6 +389,77 @@
     b.addEventListener('click', () => speak(ch));
     grid.appendChild(b);
   });
+
+
+  // 숫자 한자 프로그램
+  const NUM_KANJI = ['零','一','二','三','四','五','六','七','八','九'];
+  const NUM_READ  = ['れい','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'];
+  function group4(n) { // 1~9999
+    let k = '', r = [];
+    const sen = Math.floor(n / 1000), hyaku = Math.floor(n % 1000 / 100),
+          juu = Math.floor(n % 100 / 10), ichi = n % 10;
+    if (sen) {
+      k += (sen > 1 ? NUM_KANJI[sen] : '') + '千';
+      r.push(sen === 1 ? 'せん' : sen === 3 ? 'さんぜん' : sen === 8 ? 'はっせん' : NUM_READ[sen] + 'せん');
+    }
+    if (hyaku) {
+      k += (hyaku > 1 ? NUM_KANJI[hyaku] : '') + '百';
+      r.push(hyaku === 1 ? 'ひゃく' : hyaku === 3 ? 'さんびゃく' : hyaku === 6 ? 'ろっぴゃく' : hyaku === 8 ? 'はっぴゃく' : NUM_READ[hyaku] + 'ひゃく');
+    }
+    if (juu) {
+      k += (juu > 1 ? NUM_KANJI[juu] : '') + '十';
+      r.push(juu === 1 ? 'じゅう' : NUM_READ[juu] + 'じゅう');
+    }
+    if (ichi) { k += NUM_KANJI[ichi]; r.push(NUM_READ[ichi]); }
+    return [k, r.join(' ')];
+  }
+  function numToKanji(n) {
+    if (n === 0) return ['零', 'れい'];
+    const man = Math.floor(n / 10000), rest = n % 10000;
+    let k = '', r = [];
+    if (man) { const [mk, mr] = group4(man); k += mk + '万'; r.push(mr + 'まん'); }
+    if (rest) { const [rk, rr] = group4(rest); k += rk; r.push(rr); }
+    return [k, r.join(' ')];
+  }
+  let currentReading = 'いちまん にせん さんびゃく よんじゅう ご';
+  function convertNumber() {
+    const input = document.getElementById('numInput');
+    const n = Math.floor(Number(input.value));
+    if (!Number.isFinite(n) || n < 0 || n > 99999999) {
+      document.getElementById('numKanji').textContent = '0 ~ 99,999,999 사이의 숫자를 넣어주세요';
+      document.getElementById('numReading').textContent = '';
+      document.getElementById('numKo').textContent = '';
+      currentReading = '';
+      return;
+    }
+    const [k, r] = numToKanji(n);
+    document.getElementById('numKanji').textContent = k;
+    document.getElementById('numReading').textContent = r;
+    document.getElementById('numKo').textContent = n.toLocaleString('ko-KR');
+    currentReading = r.replace(/ /g, '');
+  }
+  document.getElementById('numConvert').addEventListener('click', convertNumber);
+  document.getElementById('numInput').addEventListener('input', convertNumber);
+  document.getElementById('numRandom').addEventListener('click', () => {
+    document.getElementById('numInput').value = Math.floor(Math.random() * 100000);
+    convertNumber();
+  });
+  document.getElementById('numSpeak').addEventListener('click', () => { if (currentReading) speak(currentReading); });
+  const numChart = [
+    ['零','0','れい','레이'],['一','1','いち','이치'],['二','2','に','니'],['三','3','さん','산'],
+    ['四','4','よん','욘'],['五','5','ご','고'],['六','6','ろく','로쿠'],['七','7','なな','나나'],
+    ['八','8','はち','하치'],['九','9','きゅう','큐-'],['十','10','じゅう','쥬-'],['百','100','ひゃく','햐쿠'],
+    ['千','1,000','せん','센'],['万','10,000','まん','만']
+  ];
+  const numGrid = document.getElementById('numGrid');
+  numChart.forEach(([k, n, kana, ko]) => {
+    const b = document.createElement('button');
+    b.className = 'num-btn'; b.type = 'button';
+    b.innerHTML = '<b>' + k + '</b><span class="n">' + n + '</span><span>' + kana + ' · ' + ko + '</span>';
+    b.addEventListener('click', () => speak(kana));
+    numGrid.appendChild(b);
+  });
+  convertNumber();
 
   // 퀴즈
   const msg = document.getElementById('quizMsg');
